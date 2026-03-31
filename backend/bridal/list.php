@@ -1,47 +1,23 @@
+<?php include("../includes/header.php"); ?>
 <?php include("../includes/sidebar.php"); ?>
 <?php include("../../db.php"); ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Bridal Looks</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        .main {
-            margin-left: 240px;
-            padding: 20px;
-            background: #f8f9fa;
-            min-height: 100vh;
-        }
-
-        img {
-            height: 60px;
-            object-fit: cover;
-            border-radius: 5px;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="main">
+<div class="main p-4 bg-light" style="min-height:100vh; padding-top:80px;">
 
     <!-- Top Bar -->
-    <div class="d-flex justify-content-between mb-4">
-        <h2>Bridal Looks</h2>
-        <a href="add.php" class="btn btn-dark">➕ Add New</a>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Bridal Looks</h3>
+        <a href="add.php" class="btn btn-dark">+ Add New</a>
     </div>
 
     <!-- Table -->
     <div class="card shadow-sm">
         <div class="card-body">
 
-            <table class="table table-bordered table-hover align-middle">
+            <table class="table table-hover align-middle">
                 <thead class="table-dark">
                     <tr>
-                        <th>S.No</th>
+                        <th>#</th>
                         <th>Image</th>
                         <th>Title</th>
                         <th>Slug</th>
@@ -51,34 +27,39 @@
 
                 <tbody>
 
-                <?php
-                $result = mysqli_query($conn, "SELECT * FROM bridal_looks");
-                $i = 1;
+                    <?php
+                    $result = mysqli_query($conn, "SELECT * FROM bridal_looks");
+                    $i = 1;
 
-                while($row = mysqli_fetch_assoc($result)){
-                ?>
+                    while ($row = mysqli_fetch_assoc($result)) {
+                    ?>
 
-                <tr>
-                    <td><?= $i++ ?></td>
+                        <tr>
+                            <td><?= $i++ ?></td>
 
-                    <td>
-                        <img src="../uploads/<?= $row['image'] ?>">
-                    </td>
+                            <td>
+                                <img src="../uploads/<?= $row['image'] ?>"
+                                    style="height:60px; border-radius:6px;">
+                            </td>
 
-                    <td><?= $row['title'] ?></td>
+                            <td><?= $row['title'] ?></td>
 
-                    <td><?= $row['slug'] ?></td>
+                            <td>
+                                <span class="badge bg-secondary">
+                                    <?= $row['slug'] ?>
+                                </span>
+                            </td>
 
-                    <td>
-                        <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-primary">Edit</a>
+                            <td>
+                                <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-warning">Edit</a>
 
-                        <a href="delete.php?id=<?= $row['id'] ?>" 
-                           onclick="return confirm('Delete this item?')" 
-                           class="btn btn-sm btn-danger">Delete</a>
-                    </td>
-                </tr>
+                                <a href="delete.php?id=<?= $row['id'] ?>"
+                                    onclick="return confirm('Delete this item?')"
+                                    class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                        </tr>
 
-                <?php } ?>
+                    <?php } ?>
 
                 </tbody>
             </table>
@@ -88,5 +69,4 @@
 
 </div>
 
-</body>
-</html>
+<?php include("../includes/footer.php"); ?>

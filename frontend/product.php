@@ -1,5 +1,5 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = intval($_GET['id']);
 
@@ -7,17 +7,19 @@ $query = "SELECT * FROM products WHERE id=$id";
 $result = mysqli_query($conn, $query);
 
 if (!$result) {
-  die("Query Error: " . mysqli_error($conn));
+    die("Query Error: " . mysqli_error($conn));
 }
 
 $product = mysqli_fetch_assoc($result);
 
 // similar products
 $work = $product['work_type'];
-$similar = mysqli_query($conn, 
-  "SELECT * FROM products WHERE id != $id ORDER BY id DESC LIMIT 4");
+$similar = mysqli_query(
+    $conn,
+    "SELECT * FROM products WHERE id != $id ORDER BY id DESC LIMIT 4"
+);
 
- $reviews = mysqli_query($conn, "SELECT * FROM testimonials ORDER BY id DESC LIMIT 1");
+$reviews = mysqli_query($conn, "SELECT * FROM testimonials ORDER BY id DESC LIMIT 1");
 
 if (!$reviews) {
     die("Query Error: " . mysqli_error($conn));
@@ -25,8 +27,8 @@ if (!$reviews) {
 
 ?>
 
-<?php include "header.php"; ?>
-<?php include "nav.php"; ?>
+<?php include "include/header.php"; ?>
+<?php include "include/nav.php"; ?>
 
 <div class="product-page">
 
@@ -35,7 +37,7 @@ if (!$reviews) {
 
         <!-- LEFT IMAGE -->
         <div class="product-left">
-            <img src="../images/<?php echo $product['image']; ?>" class="main-img">
+            <img src="/meera/backend/uploads/<?php echo $product['image']; ?>" class="main-img">
         </div>
 
         <!-- RIGHT DETAILS -->
@@ -44,16 +46,16 @@ if (!$reviews) {
             <h2><?php echo $product['title']; ?></h2>
             <p class="price">₹<?php echo $product['price']; ?></p>
 
-            <p><?php echo $product['description']; ?></p>
+            <p style="color: black;"><?php echo $product['description']; ?></p>
 
             <p class="tax">Inclusive of all taxes • Shipping calculated at checkout</p>
 
             <hr>
 
-            <p><b>Color:</b> <?php echo $product['color'];?></p>
+            <p><b>Color:</b> <?php echo $product['color']; ?></p>
             <p><b>Fabric:</b> <?php echo $product['fabric'];  ?></p>
             <p><b>Pattern:</b> <?php echo $product['pattern']; ?></p>
-            <p><b>Work:</b> <?php echo $product['work_type'];?></p>
+            <p><b>Work:</b> <?php echo $product['work_type']; ?></p>
 
             <p><b>Inclusions:</b> 1 Odhna, 1 Kurti, 1 Kanchali, 1 Lehenga</p>
 
@@ -71,41 +73,42 @@ if (!$reviews) {
     </div>
 
     <!-- REVIEWS -->
-   <div class="reviews">
-    <h3>Customer Reviews</h3>
+    <div class="reviews">
+        <h3>Customer Reviews</h3>
 
-    <?php if(mysqli_num_rows($reviews) > 0) { ?>
-        <?php while($r = mysqli_fetch_assoc($reviews)) { ?>
-            <div class="review-card">
-                <h4><?php echo $r['name']; ?></h4>
-                <p><?php echo $r['message']; ?></p>
-            </div>
+        <?php if (mysqli_num_rows($reviews) > 0) { ?>
+            <?php while ($r = mysqli_fetch_assoc($reviews)) { ?>
+                <div class="review-card">
+                    <h4><?php echo $r['name']; ?></h4>
+                    <p><?php echo $r['message']; ?></p>
+                </div>
+            <?php } ?>
+        <?php } else { ?>
+            <p>No reviews found.</p>
         <?php } ?>
-    <?php } else { ?>
-        <p>No reviews found.</p>
-    <?php } ?>
-</div>
+    </div>
 
     <!-- SIMILAR PRODUCTS -->
     <div class="similar">
-    <h3>You may also like</h3>
+        <h3>You may also like</h3>
 
-    <div class="similar-grid">
-        <?php while($s = mysqli_fetch_assoc($similar)) { ?>
-            
-            <a href="product.php?id=<?php echo $s['id']; ?>" class="similar-link">
-                <div class="card">
-                    <img src="../images/<?php echo $s['image']; ?>">
-                    <h4><?php echo $s['title']; ?></h4>
-                    <p>₹<?php echo $s['price']; ?></p>
-                </div>
-            </a>
+        <div class="similar-grid">
+            <?php while ($s = mysqli_fetch_assoc($similar)) { ?>
 
-        <?php } ?>
+                <a href="product.php?id=<?php echo $s['id']; ?>" class="similar-link">
+                    <div class="card">
+                        <img src="../backend/uploads/<?php echo $s['image']; ?>">
+                        <h4><?php echo $s['title']; ?></h4>
+                        <p>₹<?php echo $s['price']; ?></p>
+                    </div>
+                </a>
+
+            <?php } ?>
+        </div>
     </div>
-</div>
 
 </div>
 
 </body>
+
 </html>

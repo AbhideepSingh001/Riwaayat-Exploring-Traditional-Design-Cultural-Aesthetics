@@ -9,11 +9,11 @@ $bridalResult = mysqli_query($conn, "SELECT * FROM bridal_looks");
 $productQuery = "SELECT * FROM products";
 $productResult = mysqli_query($conn, $productQuery);
 ?>
-<?php include "header.php"; ?>
+<?php include "include/header.php"; ?>
 
 <body>
 
-    <?php include "nav.php"; ?>
+    <?php include "include/nav.php"; ?>
 
 
 

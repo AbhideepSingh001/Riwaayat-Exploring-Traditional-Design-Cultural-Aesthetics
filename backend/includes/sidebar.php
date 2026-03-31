@@ -1,54 +1,67 @@
 <?php
 $base = "http://localhost/meera/backend/";
 ?>
-<style>
-    body {
-        margin: 0;
-        font-family: Arial;
-    }
 
-    .sidebar {
-        width: 240px;
-        height: 100vh;
-        background: #111827;
-        color: #fff;
-        position: fixed;
-        padding-top: 20px;
-    }
+<!-- SIDEBAR -->
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark"
+    style="width: 240px; height: 100vh; position: fixed; top:56px;">
 
-    .sidebar h2 {
-        text-align: center;
-        margin-bottom: 20px;
-    }
+    <!-- LOGO / TITLE -->
+    <a href="<?= $base ?>dashboard.php"
+        class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+        <span class="fs-4 fw-bold">Riwaayat</span>
+    </a>
 
-    .sidebar a {
-        display: block;
-        color: #ddd;
-        padding: 12px 20px;
-        text-decoration: none;
-        transition: 0.3s;
-    }
+    <hr>
 
-    .sidebar a:hover {
-        background: #1f2937;
-        color: #fff;
-    }
+    <!-- MENU -->
+    <ul class="nav nav-pills flex-column mb-auto">
 
-    .main {
-        margin-left: 240px;
-        padding: 20px;
-    }
-</style>
+        <li class="nav-item">
+            <a href="<?= $base ?>dashboard.php" class="nav-link text-white">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </a>
+        </li>
 
-<div class="sidebar">
-    <h2>RIWAAYAT</h2>
+        <li>
+            <a href="<?= $base ?>bridal/list.php" class="nav-link text-white">
+                <i class="bi bi-person-lines-fill me-2"></i>
+                Bridal Looks
+            </a>
+        </li>
 
-    <a href="/backend/dashboard.php">🏠 Dashboard</a>
+        <li>
+            <a href="<?= $base ?>collections/list.php" class="nav-link text-white">
+                <i class="bi bi-grid me-2"></i>
+                Collections
+            </a>
+        </li>
+        <li>
+            <a href="<?= $base ?>collections/list.php" class="nav-link text-white">
+                <i class="bi bi-grid me-2"></i>
+                Products
+            </a>
+        </li>
 
-    <a href="<?= $base ?>bridal/list.php">👗 Bridal Looks</a>
+        <li>
+            <a href="<?= $base ?>index/list.php" class="nav-link text-white">
+                <i class="bi bi-layout-text-window me-2"></i>
+                Homepage Sections
+            </a>
+        </li>
 
-    <a href="/backend/collections/list.php">📦 Collections</a>
+    </ul>
 
-    <a href="/backend/index/list.php">🧩 Homepage Sections</a>
+    <hr>
+
+    <!-- FOOTER USER -->
+    <div class="d-flex align-items-center">
+        <i class="bi bi-person-circle fs-4 me-2"></i>
+        <strong>Admin</strong>
+    </div>
 
 </div>
+
+<!-- MAIN CONTENT WRAPPER -->
+<div style="margin-left: 240px;">

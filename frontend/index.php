@@ -19,10 +19,10 @@ $leharResult = mysqli_query($conn, "SELECT * FROM lehariya_products");
 $testresult = mysqli_query($conn, "SELECT * FROM testimonials");
 
 ?>
-<?php include "header.php"; ?>
+<?php include "include/header.php"; ?>
 
 <body>
-    <?php include "nav.php"; ?>
+    <?php include "include/nav.php"; ?>
     <!-- hero -->
     <section class="hero ">
         <div class="hero-glow"></div>
